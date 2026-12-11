@@ -1,9 +1,8 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback } from "react";
 import {
   View,
   Text,
   FlatList,
-  Pressable,
   StyleSheet,
   ActivityIndicator,
 } from "react-native";
@@ -72,25 +71,6 @@ const styles = StyleSheet.create({
   },
   separator: {
     height: 12,
-  },
-  footer: {
-    marginTop: 12,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  loadMoreButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 999,
-    backgroundColor: "#2563EB",
-  },
-  loadMoreButtonPressed: {
-    opacity: 0.7,
-  },
-  loadMoreText: {
-    color: "#FFFFFF",
-    fontWeight: "600",
-    fontSize: 14,
   },
   emptyContainer: {
     flex: 1,
