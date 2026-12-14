@@ -9,7 +9,7 @@ import { CommentList } from "@/components/comments/CommentList";
 import { CommentComposer } from "@/components/comments/CommentComposer";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default () => {
+export default function CommentsModal() {
   const client = useFeedsClient();
   const { activityId: activityIdParam } = useLocalSearchParams();
   const [activityWithStateUpdates, setActivityWithStateUpdates] = useState<
@@ -26,7 +26,10 @@ export default () => {
     }
 
     if (typeof activity.currentState.activity?.comments === "undefined") {
-      activity.get().then(() => setActivityWithStateUpdates(activity));
+      activity
+        .get()
+        .then(() => setActivityWithStateUpdates(activity))
+        .catch(console.error);
     }
 
     return () => {
@@ -44,18 +47,8 @@ export default () => {
       <CommentComposer activity={activityWithStateUpdates} />
     </SafeAreaView>
   );
-};
+}
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: "white" },
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 20,
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
 });

@@ -7,11 +7,11 @@ import {
   Pressable,
   Platform,
 } from "react-native";
-import {
+import type {
   ImageUploadResponse,
   StreamResponse,
-  useFeedContext,
 } from "@stream-io/feeds-react-native-sdk";
+import { useFeedContext } from "@stream-io/feeds-react-native-sdk";
 import { ImagePicker } from "@/components/activity/ImagePicker";
 import Animated, {
   LinearTransition,
@@ -31,18 +31,24 @@ export const ActivityComposer = () => {
   const sendActivity = useCallback(async () => {
     if (!feed || !canPost) return;
 
-    await feed.addActivity({
-      text: newText,
-      type: "post",
-      ...(image
-        ? {
-            attachments: [{ type: "image", image_url: image.file, custom: {} }],
-          }
-        : null),
-    });
+    try {
+      await feed.addActivity({
+        text: newText,
+        type: "post",
+        ...(image
+          ? {
+              attachments: [
+                { type: "image", image_url: image.file, custom: {} },
+              ],
+            }
+          : null),
+      });
 
-    setNewText("");
-    setImage(undefined);
+      setNewText("");
+      setImage(undefined);
+    } catch (error) {
+      console.error(error);
+    }
   }, [feed, newText, canPost, image]);
 
   return (

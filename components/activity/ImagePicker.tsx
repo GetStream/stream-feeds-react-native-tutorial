@@ -1,11 +1,11 @@
 import React, { useCallback, useState } from "react";
 import { Pressable, Text, StyleSheet, ActivityIndicator } from "react-native";
 import * as ExpoImagePicker from "expo-image-picker";
-import {
+import type {
   ImageUploadResponse,
   StreamResponse,
-  useFeedsClient,
 } from "@stream-io/feeds-react-native-sdk";
+import { useFeedsClient } from "@stream-io/feeds-react-native-sdk";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 
 type PhotoButtonProps = {
@@ -36,12 +36,18 @@ export const ImagePicker = ({ onUpload }: PhotoButtonProps) => {
       };
 
       setIsUploading(true);
-      const uploadedFile = await client?.uploadImage({
-        file,
-      });
-      setIsUploading(false);
+      try {
+        const uploadedFile = await client?.uploadImage({
+          file,
+        });
 
-      onUpload(uploadedFile);
+        onUpload(uploadedFile);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        // Re-enable the button even when the upload fails
+        setIsUploading(false);
+      }
     }
   }, [client, onUpload]);
 
@@ -81,12 +87,6 @@ const styles = StyleSheet.create({
   },
   buttonDisabled: {
     opacity: 0.7,
-  },
-  content: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    minWidth: 60,
   },
   text: {
     color: "#FFFFFF",

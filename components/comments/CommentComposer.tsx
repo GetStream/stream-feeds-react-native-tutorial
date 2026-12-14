@@ -25,13 +25,17 @@ export const CommentComposer = ({ activity }: CommentComposerProps) => {
   const addComment = useCallback(async () => {
     if (!client || !canReply) return;
 
-    await client.addComment({
-      object_id: activity.id,
-      object_type: "activity",
-      comment: commentDraft,
-    });
+    try {
+      await client.addComment({
+        object_id: activity.id,
+        object_type: "activity",
+        comment: commentDraft,
+      });
 
-    setCommentDraft("");
+      setCommentDraft("");
+    } catch (error) {
+      console.error(error);
+    }
   }, [client, activity.id, commentDraft, canReply]);
 
   return (

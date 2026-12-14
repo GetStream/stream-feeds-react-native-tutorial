@@ -3,13 +3,9 @@ import {
   useClientConnectedUser,
   useFeedsClient,
 } from "@stream-io/feeds-react-native-sdk";
-import {
-  createContext,
-  PropsWithChildren,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+
+import type { PropsWithChildren } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 type OwnFeedsContextValue = {
   ownFeed: Feed | undefined;
@@ -31,21 +27,26 @@ export const OwnFeedsContextProvider = ({ children }: PropsWithChildren) => {
     if (!connectedUser || !client) return;
 
     const feed = client.feed("user", connectedUser.id);
+
     setOwnFeed(feed);
 
     const timeline = client.feed("timeline", connectedUser.id);
+
     setOwnTimeline(timeline);
 
     Promise.all([
       feed.getOrCreate({ watch: true }),
       timeline.getOrCreate({ watch: true }),
-    ]).then(() => {
-      // You typically create these relationships on your server-side, we do this here for simplicity
-      const alreadyFollows = feed.currentState.own_follows?.find(
-        (follow) => follow.source_feed.feed === timeline.feed,
-      );
-      if (!alreadyFollows) timeline.follow(feed);
-    });
+    ])
+      .then(async () => {
+        // You typically create these relationships on your server-side, we do this here for simplicity
+        const alreadyFollows = feed.currentState.own_follows?.find(
+          (follow) => follow.source_feed.feed === timeline.feed,
+        );
+        if (!alreadyFollows) await timeline.follow(feed);
+      })
+      // Log a failed request instead of leaving the promise rejection unhandled
+      .catch(console.error);
 
     return () => {
       setOwnFeed(undefined);
