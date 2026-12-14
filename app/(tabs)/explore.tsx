@@ -6,7 +6,7 @@ import {
 import { useEffect, useMemo } from "react";
 import { ActivityList } from "@/components/activity/ActivityList";
 
-export default () => {
+export default function ExploreScreen() {
   const client = useFeedsClient();
   const currentUser = useClientConnectedUser();
   const feed = useMemo(() => {
@@ -18,7 +18,7 @@ export default () => {
 
   useEffect(() => {
     if (feed) {
-      feed.getOrCreate({ limit: 10 });
+      feed.getOrCreate({ limit: 10 }).catch(console.error);
     }
   }, [feed]);
 
@@ -31,4 +31,4 @@ export default () => {
       <ActivityList />
     </StreamFeed>
   );
-};
+}

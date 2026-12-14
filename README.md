@@ -1,49 +1,27 @@
-# Welcome to your Expo app 👋
+# Stream Activity Feeds React Native tutorial
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The sample app for the [React Native Activity Feeds tutorial](https://getstream.io/activity-feeds/sdk/react-native/). It is an Expo app built with `@stream-io/feeds-react-native-sdk`.
 
-## Get started
+The history has one commit per tutorial step. The `initial-commit` tag is the starter the tutorial begins from, and `main` is the finished app.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run the app
 
 ```bash
-npm run reset-project
+git clone https://github.com/GetStream/stream-feeds-react-native-tutorial.git
+cd stream-feeds-react-native-tutorial
+
+yarn install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Replace the placeholder values in `user.ts` with your API key, user id, user name and user token. Step 1 of the tutorial explains how to get them.
 
-## Learn more
+Then build and run the app on one platform:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+# ios
+yarn run ios
+# android
+yarn run android
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+These scripts run `expo run:ios` and `expo run:android`, which compile a native development build, so the app doesn't run in Expo Go.

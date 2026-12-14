@@ -8,7 +8,6 @@ import {
 } from "react-native";
 import type { ActivityResponse } from "@stream-io/feeds-react-native-sdk";
 import { useFeedActivities } from "@stream-io/feeds-react-native-sdk";
-
 import { Activity } from "@/components/activity/Activity";
 
 const renderItem = ({ item }: { item: ActivityResponse }) => {
@@ -22,7 +21,6 @@ const Separator = () => <View style={styles.separator} />;
 export const ActivityList = () => {
   const { activities, loadNextPage, has_next_page, is_loading } =
     useFeedActivities();
-
   const hasActivities = activities?.length && activities.length > 0;
 
   const ListFooterComponent = useCallback(

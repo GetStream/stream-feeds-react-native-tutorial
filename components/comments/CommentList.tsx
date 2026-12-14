@@ -1,9 +1,9 @@
 import React, { useCallback } from "react";
 import { View, FlatList, StyleSheet, ActivityIndicator } from "react-native";
+import type { CommentResponse } from "@stream-io/feeds-react-native-sdk";
 import {
   ActivityWithStateUpdates,
   useActivityComments,
-  CommentResponse,
 } from "@stream-io/feeds-react-native-sdk";
 
 import { Comment } from "@/components/comments/Comment";
@@ -69,21 +69,5 @@ const styles = StyleSheet.create({
   listContent: {
     flexGrow: 1,
     paddingBottom: 4,
-  },
-  loadMoreButton: {
-    marginTop: 8,
-    alignSelf: "flex-start",
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: "#2563EB20",
-  },
-  loadMoreButtonPressed: {
-    opacity: 0.8,
-  },
-  loadMoreText: {
-    color: "#2563EB",
-    fontWeight: "600",
-    fontSize: 13,
   },
 });

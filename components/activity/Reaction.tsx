@@ -1,9 +1,7 @@
 import React, { useCallback } from "react";
 import { Pressable, Text, StyleSheet, View } from "react-native";
-import {
-  ActivityResponse,
-  useFeedsClient,
-} from "@stream-io/feeds-react-native-sdk";
+import type { ActivityResponse } from "@stream-io/feeds-react-native-sdk";
+import { useFeedsClient } from "@stream-io/feeds-react-native-sdk";
 
 type ToggleReactionProps = {
   activity: ActivityResponse;
@@ -15,19 +13,23 @@ export const Reaction = ({ activity }: ToggleReactionProps) => {
   const hasReacted = activity.own_reactions?.length > 0;
   const likeCount = activity.reaction_groups?.like?.count ?? 0;
 
-  const toggleReaction = useCallback(() => {
+  const toggleReaction = useCallback(async () => {
     if (!client) return;
 
-    if (hasReacted) {
-      client.deleteActivityReaction({
-        activity_id: activity.id,
-        type: "like",
-      });
-    } else {
-      client.addActivityReaction({
-        activity_id: activity.id,
-        type: "like",
-      });
+    try {
+      if (hasReacted) {
+        await client.deleteActivityReaction({
+          activity_id: activity.id,
+          type: "like",
+        });
+      } else {
+        await client.addActivityReaction({
+          activity_id: activity.id,
+          type: "like",
+        });
+      }
+    } catch (error) {
+      console.error(error);
     }
   }, [client, activity.id, hasReacted]);
 

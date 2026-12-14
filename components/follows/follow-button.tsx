@@ -1,9 +1,11 @@
 import React, { useCallback, useMemo } from "react";
 import { Pressable, Text, StyleSheet } from "react-native";
 import { useOwnFeedsContext } from "@/contexts/own-feeds-context";
-import {
+import type {
   FeedResponse,
   FollowResponse,
+} from "@stream-io/feeds-react-native-sdk";
+import {
   useFeedsClient,
   useOwnFollows,
 } from "@stream-io/feeds-react-native-sdk";
@@ -33,17 +35,29 @@ export const FollowButton = ({
   const isFollowing = ownFollow?.status === "accepted";
 
   const follow = useCallback(async () => {
-    await ownTimeline?.follow(feed!.feed);
+    if (!feed) return;
 
-    // Reload to pull new activities
-    await ownTimeline?.getOrCreate({ watch: true });
+    try {
+      await ownTimeline?.follow(feed.feed);
+
+      // Reload to pull new activities
+      await ownTimeline?.getOrCreate({ watch: true });
+    } catch (error) {
+      console.error(error);
+    }
   }, [feed, ownTimeline]);
 
   const unfollow = useCallback(async () => {
-    await ownTimeline?.unfollow(feed!.feed);
+    if (!feed) return;
 
-    // Reload to remove activities
-    await ownTimeline?.getOrCreate({ watch: true });
+    try {
+      await ownTimeline?.unfollow(feed.feed);
+
+      // Reload to remove activities
+      await ownTimeline?.getOrCreate({ watch: true });
+    } catch (error) {
+      console.error(error);
+    }
   }, [feed, ownTimeline]);
 
   const toggleFollow = useCallback(() => {
